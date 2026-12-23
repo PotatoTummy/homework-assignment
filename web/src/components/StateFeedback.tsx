@@ -3,6 +3,45 @@
 import React from 'react';
 import { AlertCircle, Inbox, Loader2 } from 'lucide-react';
 
+export function AppShellSkeleton() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      aria-label="Loading application"
+      className="min-h-screen bg-slate-50"
+    >
+      <div className="border-b border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 animate-pulse">
+          <div className="flex items-center gap-2.5">
+            <div className="h-9 w-9 rounded-lg bg-slate-200" />
+            <div className="space-y-1.5">
+              <div className="h-3.5 w-28 rounded bg-slate-200" />
+              <div className="h-2.5 w-24 rounded bg-slate-100" />
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="hidden space-y-1.5 sm:block">
+              <div className="h-3 w-24 rounded bg-slate-200" />
+              <div className="ml-auto h-2.5 w-14 rounded bg-slate-100" />
+            </div>
+            <div className="h-8 w-20 rounded-lg bg-slate-200" />
+          </div>
+        </div>
+      </div>
+
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <div className="mb-6 animate-pulse space-y-2">
+          <div className="h-7 w-64 rounded bg-slate-200" />
+          <div className="h-4 w-80 max-w-full rounded bg-slate-100" />
+        </div>
+        <CardGridSkeleton count={4} />
+      </main>
+      <span className="sr-only">Checking your session...</span>
+    </div>
+  );
+}
+
 export function LoadingState({ label = 'Loading...' }: { label?: string }) {
   return (
     <div

@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/components/AuthProvider';
-import { LoadingState } from '@/components/StateFeedback';
+import { AppShellSkeleton } from '@/components/StateFeedback';
 
 export default function HomePage() {
   const { user, initializing } = useAuth();
@@ -18,9 +18,5 @@ export default function HomePage() {
     router.replace(user.role === 'student' ? '/student' : '/teacher');
   }, [user, initializing, router]);
 
-  return (
-    <main className="mx-auto max-w-3xl px-4 py-16">
-      <LoadingState label="Redirecting..." />
-    </main>
-  );
+  return <AppShellSkeleton />;
 }

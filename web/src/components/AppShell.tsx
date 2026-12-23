@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { BookOpen, LogOut } from 'lucide-react';
 import { useAuth } from './AuthProvider';
-import { LoadingState } from './StateFeedback';
+import { AppShellSkeleton } from './StateFeedback';
 import type { Role } from '@/lib/types';
 
 export function AppShell({
@@ -30,11 +30,7 @@ export function AppShell({
   }, [user, initializing, allowedRoles, router]);
 
   if (initializing || !user || !allowedRoles.includes(user.role)) {
-    return (
-      <main className="mx-auto max-w-5xl px-4 py-12">
-        <LoadingState label="Checking your session..." />
-      </main>
-    );
+    return <AppShellSkeleton />;
   }
 
   const homeHref = user.role === 'student' ? '/student' : '/teacher';
