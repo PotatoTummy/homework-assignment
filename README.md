@@ -11,6 +11,8 @@ Teachers assign questions to their classes, students complete them (single locke
 ### Option 1: Docker Compose (recommended)
 
 ```bash
+git clone https://github.com/PotatoTummy/homework-assignment.git
+cd homework-assignment
 docker compose up --build
 ```
 
@@ -90,6 +92,14 @@ All list queries use offset pagination (`page`, `pageSize` → `items`, `totalCo
 
 ---
 
+## Quality, Tests & UX
+
+- **9 automated integration tests** (`api/tests/api.test.ts`, Vitest against real PostgreSQL): login + `HttpOnly` cookie, invalid credentials, refresh token rotation + family reuse revocation, **cross-institute isolation (GraphQL + CSV 403)**, same-institute cross-teacher block, cross-institute question rejection, admin scoping, student authorization, and full lifecycle (newest-first ordering, `NOT_STARTED` / `DONE` / `OVERDUE`, single locked attempt, scoring, pagination, CSV export).
+- **Usability & loading states:** Shape-matching skeleton loaders (`AppShellSkeleton`, card grids, tables, forms, question runner), dimmed keep-previous-data pagination transitions (no layout jump), empty states, retryable error states, and a one-question-at-a-time student quiz stepper with color-coded progress pills and auto-resume.
+- **Zero-noise auth UX:** Unauthenticated visits to `/login` check a non-sensitive boolean hint (`eduzo_session_hint`) before calling `refreshToken` so no spurious `401` appears in DevTools; access tokens remain strictly in memory and refresh tokens in `HttpOnly` cookies.
+
+---
+
 ## Assumptions & Design Choices
 
 1. **Stack:** `pnpm` workspaces, **GraphQL Yoga** (lightweight, web-standard `Request`/`Response`), **Drizzle ORM** (transparent SQL, generated migrations), **Next.js App Router** + **Tailwind CSS**.
@@ -151,6 +161,12 @@ Classroom tablets/PCs running a Unity client are **untrusted devices** — binar
 - CSV export of homework results (`GET /api/homework/:id/results.csv`) with formula-injection protection
 - GitHub Actions CI workflow (`.github/workflows/ci.yml`) running lint, typecheck, integration tests against Postgres, and builds
 - Unity `submitAttempt` security note & screenshot protection guidance (above)
+
+---
+
+## Time Spent
+
+Approximately **4.5–5 hours** (core setup, database/API, web UI, tests, Docker, CI, and documentation).
 
 ---
 
